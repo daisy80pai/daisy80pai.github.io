@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>梅窝小说网_连载玄幻都市小说_在线阅读书单与更新榜</title>
+<meta name="description" content="梅窝小说网是一个中文网络小说阅读与书单平台，提供玄幻、都市、悬疑、古言等连载作品的章节更新、完本榜单、作者专栏与读者评论，适合长期追更和找新书的人查看。">
+<meta name="keywords" content="连载小说更新、玄幻小说书单、都市悬疑完本、网络小说作者专栏、读者书评">
+<style>
+:root{
+  --bg:#f7f4ee;
+  --panel:#ffffff;
+  --panel-2:#fbf8f2;
+  --ink:#1e232b;
+  --ink-2:#4a5260;
+  --ink-3:#7b8494;
+  --line:#e5ded2;
+  --line-2:#efe9de;
+  --brand:#1f6f5c;
+  --brand-2:#16564a;
+  --brand-soft:#e3f0eb;
+  --accent:#c4622d;
+  --accent-soft:#fbeade;
+  --gold:#b8862f;
+  --radius:14px;
+  --radius-sm:9px;
+  --shadow:0 2px 10px rgba(30,35,43,.06);
+  --shadow-lg:0 10px 30px rgba(30,35,43,.10);
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sticky-h:104px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700;letter-spacing:.2px}
+p{margin:0 0 .8em}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 20px}
+[id]{scroll-margin-top:calc(var(--sticky-h) + 12px)}
+
+/* ---------- 吸顶区 ---------- */
+.sticky-top{position:sticky;top:0;z-index:60;box-shadow:0 1px 0 var(--line)}
+.notice{
+  background:var(--brand-2);color:#eaf5f1;font-size:13px;
+  display:flex;align-items:center;gap:10px;justify-content:center;
+  padding:7px 20px;text-align:center;flex-wrap:wrap;
+}
+.notice b{color:#ffd9a8;font-weight:700}
+.notice .dot{width:6px;height:6px;border-radius:50%;background:#7fd6b6;display:inline-block}
+.notice a{text-decoration:underline;text-underline-offset:3px;color:#d6f2e7}
+header.site{
+  background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{
+  display:flex;align-items:center;gap:22px;height:66px;
+}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo svg{width:34px;height:34px}
+.logo-txt{display:flex;flex-direction:column;line-height:1.15}
+.logo-txt strong{font-size:18px;letter-spacing:.5px;color:var(--brand-2)}
+.logo-txt span{font-size:10.5px;color:var(--ink-3);letter-spacing:2px}
+nav.main{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav.main a{
+  font-size:14px;color:var(--ink-2);padding:7px 11px;border-radius:8px;
+  transition:.18s;white-space:nowrap;
+}
+nav.main a:hover{background:var(--brand-soft);color:var(--brand-2)}
+.head-actions{display:flex;align-items:center;gap:8px}
+.search-box{position:relative;display:flex;align-items:center}
+.search-box input{
+  width:190px;border:1px solid var(--line);background:var(--panel-2);
+  border-radius:99px;padding:8px 34px 8px 14px;font-size:13.5px;color:var(--ink);
+  transition:.2s;
+}
+.search-box input:focus{width:230px;border-color:var(--brand);background:#fff;outline:none}
+.search-box .ico{position:absolute;right:12px;color:var(--ink-3);font-size:13px;pointer-events:none}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid transparent;border-radius:9px;cursor:pointer;
+  font-size:14px;padding:9px 16px;transition:.18s;font-weight:600;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-2)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink-2)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-2)}
+.menu-btn{display:none}
+
+/* ---------- 首屏 ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#12443a 0%,#1f6f5c 52%,#2c8a72 100%);
+  color:#fff;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(255,214,160,.20),transparent 46%),
+             radial-gradient(circle at 10% 90%,rgba(120,220,190,.18),transparent 50%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;
+  gap:40px;align-items:center;padding:52px 0 56px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:1px;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);
+  padding:5px 13px;border-radius:99px;margin-bottom:18px;color:#d9f2e9;
+}
+.hero h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:2px;margin-bottom:14px}
+.hero p.lead{font-size:15.5px;color:#d5eae3;max-width:560px;margin-bottom:22px}
+.hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:26px}
+.hero-meta div{display:flex;flex-direction:column}
+.hero-meta b{font-size:21px;color:#ffd9a8;letter-spacing:.5px}
+.hero-meta span{font-size:12px;color:#a9cfc3;letter-spacing:1px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-cta .btn-primary{background:#ffd9a8;color:#4a2a08}
+.hero-cta .btn-primary:hover{background:#ffe8c8}
+.hero-cta .btn-ghost{border-color:rgba(255,255,255,.45);color:#eaf5f1}
+.hero-cta .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.hero-visual{position:relative;height:300px}
+.shelf{position:absolute;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:10px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.shelf img{width:100%;height:100%;object-fit:cover}
+.shelf.s1{width:112px;height:160px;left:4%;top:16px;transform:rotate(-6deg)}
+.shelf.s2{width:118px;height:170px;left:36%;top:0;transform:rotate(2deg);z-index:3}
+.shelf.s3{width:106px;height:152px;left:66%;top:34px;transform:rotate(7deg)}
+.shelf.s4{width:96px;height:138px;left:20%;top:150px;transform:rotate(-2deg);z-index:2}
+.shelf.s5{width:100px;height:144px;left:52%;top:152px;transform:rotate(4deg);z-index:4}
+.shelf-tag{
+  position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  background:#0f3b31;border:1px solid rgba(255,255,255,.3);color:#e8f5f0;
+  font-size:11px;padding:3px 10px;border-radius:99px;white-space:nowrap;z-index:6;
+}
+
+/* ---------- 布局 ---------- */
+.layout{
+  display:grid;grid-template-columns:188px minmax(0,1fr) 268px;
+  gap:26px;padding:34px 0 12px;align-items:start;
+}
+aside.left,aside.right{position:sticky;top:calc(var(--sticky-h) + 14px)}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:14px 16px;border-bottom:1px solid var(--line-2);
+}
+.panel-head h2,.panel-head h3{font-size:14.5px;letter-spacing:.6px;color:var(--brand-2)}
+.panel-head .more{font-size:12px;color:var(--ink-3)}
+.panel-head .more:hover{color:var(--brand)}
+.panel-body{padding:14px 16px}
+
+/* 左频道 */
+.channel-nav li+li{margin-top:2px}
+.channel-nav a{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:13.5px;color:var(--ink-2);padding:8px 10px;border-radius:8px;transition:.16s;
+}
+.channel-nav a:hover{background:var(--brand-soft);color:var(--brand-2)}
+.channel-nav .cnt{font-size:11px;color:var(--ink-3);background:var(--panel-2);border-radius:99px;padding:1px 7px}
+.left-note{font-size:12px;color:var(--ink-3);padding:12px 16px;border-top:1px solid var(--line-2);line-height:1.65}
+
+/* 主栏 */
+main{min-width:0;display:flex;flex-direction:column;gap:26px}
+section.block{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:24px 26px;
+}
+.block-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.block-head h2{font-size:20px;letter-spacing:.8px;color:var(--ink)}
+.block-head h2 small{display:block;font-size:12px;color:var(--ink-3);font-weight:400;letter-spacing:1px;margin-top:4px}
+.block-head .link{font-size:13px;color:var(--brand);font-weight:600}
+.block-head .link:hover{text-decoration:underline}
+.sec-intro{color:var(--ink-2);font-size:14.5px}
+.sec-intro strong{color:var(--brand-2)}
+
+/* 概览 */
+.overview p{font-size:14.6px;color:var(--ink-2)}
+.overview .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.overview .kv div{background:var(--panel-2);border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:12px 14px}
+.overview .kv b{display:block;font-size:16px;color:var(--brand-2)}
+.overview .kv span{font-size:12px;color:var(--ink-3)}
+
+/* 卡片网格 */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:16px}
+.book-card{
+  border:1px solid var(--line-2);border-radius:var(--radius-sm);overflow:hidden;
+  background:var(--panel);display:flex;flex-direction:column;transition:.2s;
+}
+.book-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#d6cdbd}
+.book-card .cover{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--panel-2)}
+.book-card .cover img{width:100%;height:100%;object-fit:cover}
+.badge-type{
+  position:absolute;left:8px;top:8px;background:rgba(31,111,92,.92);color:#fff;
+  font-size:11px;padding:2px 8px;border-radius:99px;letter-spacing:.5px;
+}
+.book-card .body{padding:12px 13px 13px;display:flex;flex-direction:column;gap:7px;flex:1}
+.book-card h3{font-size:15px;letter-spacing:.3px}
+.book-card h3:hover{color:var(--brand)}
+.book-card .desc{font-size:12.6px;color:var(--ink-2);line-height:1.62;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:11px;color:var(--brand-2);background:var(--brand-soft);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.tag.warm{color:#8d4218;background:var(--accent-soft)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--ink-3);border-top:1px dashed var(--line-2);padding-top:8px}
+.card-foot .hot{color:var(--accent);font-weight:600}
+
+/* 更新流 */
+.update-list{display:flex;flex-direction:column}
+.update-list li{
+  display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline;
+  padding:11px 0;border-bottom:1px dashed var(--line-2);
+}
+.update-list li:last-child{border-bottom:0}
+.update-list .t{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.update-list .n{font-size:14px;font-weight:600;color:var(--ink)}
+.update-list .n:hover{color:var(--brand)}
+.update-list .s{font-size:12.5px;color:var(--ink-3);display:block;font-weight:400;margin-top:2px}
+.update-list .chip{font-size:11px;color:var(--brand-2);background:var(--brand-soft);padding:2px 8px;border-radius:99px;white-space:nowrap}
+
+/* 分类 */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cat-item{
+  display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:var(--radius-sm);
+  border:1px solid var(--line-2);background:var(--panel-2);transition:.18s;
+}
+.cat-item:hover{border-color:var(--brand);background:var(--brand-soft)}
+.cat-item b{font-size:14px;color:var(--ink)}
+.cat-item span{font-size:11.5px;color:var(--ink-3)}
+
+/* 深度解析 */
+.deep h3{font-size:15.5px;color:var(--brand-2);margin:18px 0 8px;padding-left:11px;border-left:3px solid var(--accent)}
+.deep h3:first-of-type{margin-top:4px}
+.deep p{font-size:14.5px;color:var(--ink-2)}
+.deep ul.dots{margin:8px 0 12px;padding-left:4px}
+.deep ul.dots li{font-size:14px;color:var(--ink-2);padding-left:16px;position:relative;margin-bottom:6px}
+.deep ul.dots li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.compare div{border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:12px 14px;background:var(--panel-2)}
+.compare b{display:block;font-size:13.5px;color:var(--brand-2);margin-bottom:5px}
+.compare span{font-size:12.8px;color:var(--ink-2)}
+
+/* 指南步骤 */
+.steps{counter-reset:st;display:flex;flex-direction:column;gap:12px}
+.steps li{
+  counter-increment:st;display:grid;grid-template-columns:38px 1fr;gap:12px;
+  background:var(--panel-2);border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:13px 15px;
+}
+.steps li::before{
+  content:counter(st,decimal-leading-zero);font-weight:700;color:#fff;background:var(--brand);
+  width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;
+}
+.steps b{display:block;font-size:14px;color:var(--ink);margin-bottom:3px}
+.steps span{font-size:13px;color:var(--ink-2)}
+
+/* FAQ */
+.faq details{border-bottom:1px solid var(--line-2);padding:4px 0}
+.faq details:last-child{border-bottom:0}
+.faq summary{
+  cursor:pointer;font-size:14.5px;font-weight:600;color:var(--ink);
+  padding:12px 30px 12px 4px;position:relative;list-style:none;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";position:absolute;right:6px;top:11px;font-size:17px;color:var(--brand);font-weight:400;
+  transition:.2s;
+}
+.faq details[open] summary::after{content:"–"}
+.faq details[open] summary{color:var(--brand-2)}
+.faq .ans{font-size:13.8px;color:var(--ink-2);padding:0 8px 14px 4px}
+
+/* 评论 */
+.comments{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px}
+.cmt{border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:12px 14px;background:var(--panel-2)}
+.cmt-top{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.avatar{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--brand),#4aa88d);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;
+}
+.cmt-top .name{font-size:13px;font-weight:600;color:var(--ink)}
+.cmt-top .meta{margin-left:auto;font-size:11px;color:var(--ink-3)}
+.cmt p{font-size:13px;color:var(--ink-2);margin:0}
+.cmt .ref{font-size:11.5px;color:var(--accent);margin-top:6px;display:block}
+
+/* 资讯 */
+.news-list{display:flex;flex-direction:column;gap:14px}
+.news-item{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+.news-item img{width:150px;height:100px;object-fit:cover;border-radius:var(--radius-sm)}
+.news-item h3{font-size:15px;margin-bottom:5px}
+.news-item h3:hover{color:var(--brand)}
+.news-item .date{font-size:11.5px;color:var(--ink-3);margin-bottom:4px;display:block}
+.news-item p{font-size:13px;color:var(--ink-2);margin:0}
+
+/* 推荐标签索引 */
+.reco-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.reco-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:10px 13px;
+  font-size:13.5px;color:var(--ink-2);transition:.16s;background:var(--panel-2);
+}
+.reco-item:hover{border-color:var(--brand);color:var(--brand-2);background:var(--brand-soft)}
+.reco-item .arrow{color:var(--ink-3);font-size:12px}
+
+/* 榜单 */
+.rank-list{counter-reset:rk;display:flex;flex-direction:column}
+.rank-list li{
+  counter-increment:rk;display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;
+  padding:9px 0;border-bottom:1px dashed var(--line-2);
+}
+.rank-list li:last-child{border-bottom:0}
+.rank-list li::before{
+  content:counter(rk);font-weight:700;font-size:13px;color:var(--ink-3);
+  width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--panel-2);
+}
+.rank-list li:nth-child(-n+3)::before{background:var(--accent-soft);color:var(--accent)}
+.rank-list .rn{font-size:13.6px;font-weight:600;color:var(--ink)}
+.rank-list .rn:hover{color:var(--brand)}
+.rank-list .rs{font-size:11.5px;color:var(--ink-3);display:block;font-weight:400}
+.rank-list .rv{font-size:12px;color:var(--gold);font-weight:700}
+
+/* 右栏 */
+.hot-list li{display:flex;gap:9px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line-2);font-size:13px}
+.hot-list li:last-child{border-bottom:0}
+.hot-list .idx{font-size:11.5px;color:#fff;background:var(--ink-3);border-radius:4px;padding:0 6px;flex-shrink:0;line-height:18px}
+.hot-list li:nth-child(-n+3) .idx{background:var(--accent)}
+.hot-list a:hover{color:var(--brand)}
+.hot-list .m{margin-left:auto;font-size:11px;color:var(--ink-3)}
+.author-list li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line-2)}
+.author-list li:last-child{border-bottom:0}
+.author-list .avatar{width:28px;height:28px;font-size:12px}
+.author-list b{font-size:13px;display:block;font-weight:600}
+.author-list span{font-size:11.5px;color:var(--ink-3)}
+.quote-card{background:var(--brand-soft);border-radius:var(--radius-sm);padding:14px;font-size:13px;color:var(--brand-2);line-height:1.7}
+.quote-card b{display:block;margin-top:8px;font-size:12px;color:var(--ink-3);font-weight:500}
+
+/* 页尾 */
+footer.site{background:#152a25;color:#b9d2c9;margin-top:34px;padding:38px 0 22px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px}
+.foot-brand .logo-txt strong{color:#eaf5f1}
+.foot-brand .logo-txt span{color:#7fa89a}
+.foot-brand p{font-size:13px;color:#8fb3a7;margin-top:12px;max-width:300px}
+footer.site h4{font-size:13.5px;color:#eaf5f1;margin-bottom:12px;letter-spacing:1px}
+footer.site li{margin-bottom:7px}
+footer.site li a{font-size:13px;color:#9dbdb2}
+footer.site li a:hover{color:#ffd9a8}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top:16px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:#7d9d92;
+}
+.no-result{font-size:13.5px;color:var(--ink-3);padding:14px 0;display:none}
+.no-result.on{display:block}
+
+@media (max-width:1100px){
+  .layout{grid-template-columns:minmax(0,1fr) 268px}
+  aside.left{display:none}
+  .hero-inner{grid-template-columns:1fr;gap:26px;padding:40px 0 46px}
+  .hero-visual{height:250px;max-width:420px}
+}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  aside.right{position:static;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  nav.main{display:none}
+  .menu-btn{display:inline-flex}
+  .search-box input{width:140px}
+  .search-box input:focus{width:170px}
+  .compare{grid-template-columns:1fr}
+  .reco-grid{grid-template-columns:1fr}
+}
+@media (max-width:740px){
+  :root{--sticky-h:96px}
+  .wrap{padding:0 14px}
+  .head-inner{height:58px;gap:12px}
+  .logo-txt span{display:none}
+  .head-actions .btn-ghost{display:none}
+  .search-box input{width:120px;font-size:13px}
+  .search-box input:focus{width:140px}
+  .hero h1{letter-spacing:1px}
+  .hero-visual{height:220px}
+  .shelf.s1{width:86px;height:124px}
+  .shelf.s2{width:92px;height:132px}
+  .shelf.s3{width:82px;height:118px}
+  .shelf.s4{width:74px;height:106px;top:120px}
+  .shelf.s5{width:78px;height:112px;top:122px}
+  section.block{padding:18px 16px}
+  .overview .kv{grid-template-columns:1fr}
+  .news-item{grid-template-columns:1fr}
+  .news-item img{width:100%;height:150px}
+  aside.right{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:20px}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .card-grid{grid-template-columns:1fr 1fr}
+  .comments{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .card-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="sticky-top">
+  <div class="notice">
+    <span class="dot"></span>
+    <span>本周新增 <b>124 章</b>连载更新 · 悬疑新作《雾港第七夜》已上架 · 冬季完本书单 <a href="#news">查看 6 条动态</a></span>
+  </div>
+  <header class="site">
+    <div class="wrap head-inner">
+      <a class="logo" href="#top" aria-label="梅窝小说网首页">
+        <svg viewBox="0 0 40 40" role="img" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="#1f6f5c"/>
+          <path d="M10 29V14.5c0-1.6 1.4-2.8 3-2.6l6.6 1.1c.9.15 1.6.93 1.6 1.85V29" fill="none" stroke="#ffd9a8" stroke-width="2.1" stroke-linejoin="round"/>
+          <path d="M21.2 29V14.9c0-.92.7-1.7 1.6-1.85L29 12c1.6-.27 3 .93 3 2.5V29" fill="none" stroke="#d7efe6" stroke-width="2.1" stroke-linejoin="round"/>
+          <circle cx="20" cy="9" r="1.7" fill="#ffd9a8"/>
+        </svg>
+        <span class="logo-txt">
+          <strong>梅窝小说网</strong>
+          <span>MEIWO READ</span>
+        </span>
+      </a>
+      <nav class="main" aria-label="主导航">
+        <a href="#overview">站内概览</a>
+        <a href="#featured">精选书单</a>
+        <a href="#updates">更新动态</a>
+        <a href="#category">分类频道</a>
+        <a href="#deep">深度解析</a>
+        <a href="#guide">追更指南</a>
+        <a href="#faq">常见问答</a>
+        <a href="#comments">读者评论</a>
+        <a href="#rank">完本榜单</a>
+      </nav>
+      <div class="head-actions">
+        <div class="search-box">
+          <label for="siteSearch" class="sr-only" style="position:absolute;left:-9999px">站内查找作品</label>
+          <input id="siteSearch" type="search" placeholder="查找作品或类型" autocomplete="off">
+          <span class="ico">⌕</span>
+        </div>
+        <button class="btn btn-ghost menu-btn" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileNav">目录</button>
+        <a class="btn btn-primary" href="#featured">开始阅读</a>
+      </div>
+    </div>
+    <nav id="mobileNav" aria-label="移动端导航" style="display:none">
+      <div class="wrap" style="padding-bottom:12px;display:flex;flex-wrap:wrap;gap:6px">
+        <a href="#overview" style="font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px">站内概览</a>
+        <a href="#featured" style="font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px">精选书单</a>
+        <a href="#updates" style="font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px">更新动态</a>
+        <a href="#category" style="font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px">分类频道</a>
+        <a href="#deep" style="font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px">深度解析</a>
+        <a href="#guide" style="font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px">追更指南</a>
+        <a href="#faq" style="font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px">常见问答</a>
+        <a href="#comments" style="font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px">读者评论</a>
+      </div>
+    </nav>
+  </header>
+</div>
+
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="hero-badge">中文网络小说 · 连载与完本</span>
+      <h1>梅窝小说网</h1>
+      <p class="lead">一个以连载更新为主线的小说阅读站：玄幻升级、都市悬疑、古言宅斗、科幻末世四大方向长期更新，配套完本书单、作者专栏与读者书评，适合追更党和刚入坑找书的读者。</p>
+      <div class="hero-meta">
+        <div><b>3,860</b><span>在架作品</span></div>
+        <div><b>124</b><span>本周新增章节</span></div>
+        <div><b>46</b><span>已完结长篇</span></div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#featured">看本周精选</a>
+        <a class="btn btn-ghost" href="#updates">今日更新</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="shelf s1"><img src="https://picsum.photos/seed/meiwo-xuanhuan12/400/600" width="400" height="600" alt="玄幻小说《九荒铸骨录》封面" loading="lazy"></div>
+      <div class="shelf s2"><img src="https://picsum.photos/seed/meiwo-dushi08/400/600" width="400" height="600" alt="都市悬疑小说《雾港第七夜》封面" loading="lazy"></div>
+      <div class="shelf s3"><img src="https://picsum.photos/seed/meiwo-guyan21/400/600" width="400" height="600" alt="古言小说《长宁账房》封面" loading="lazy"></div>
+      <div class="shelf s4"><img src="https://picsum.photos/seed/meiwo-kehuan33/400/600" width="400" height="600" alt="科幻小说《盐碱地信号》封面" loading="lazy"></div>
+      <div class="shelf s5"><img src="https://picsum.photos/seed/meiwo-wanben47/400/600" width="400" height="600" alt="完本小说《浮生镖局》封面" loading="lazy"></div>
+      <span class="shelf-tag">本周书架上新 18 本</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap layout">
+
+  <aside class="left" aria-label="频道索引">
+    <div class="panel">
+      <div class="panel-head"><h2>频道索引</h2><span class="more">10 个</span></div>
+      <div class="panel-body" style="padding:8px 10px">
+        <ul class="channel-nav">
+          <li><a href="#category">玄幻升级<span class="cnt">862</span></a></li>
+          <li><a href="#category">都市悬疑<span class="cnt">604</span></a></li>
+          <li><a href="#category">古言宅斗<span class="cnt">513</span></a></li>
+          <li><a href="#category">科幻末世<span class="cnt">388</span></a></li>
+          <li><a href="#category">仙侠修真<span class="cnt">441</span></a></li>
+          <li><a href="#category">无限流<span class="cnt">276</span></a></li>
+          <li><a href="#category">历史权谋<span class="cnt">312</span></a></li>
+          <li><a href="#category">轻松日常<span class="cnt">198</span></a></li>
+          <li><a href="#rank">完本书单<span class="cnt">46</span></a></li>
+          <li><a href="#comments">读者书评<span class="cnt">—</span></a></li>
+        </ul>
+      </div>
+      <div class="left-note">更新节奏以工作日晚八点为主，周末午后补更；完本作品统一标注结局状态与总字数。</div>
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- 1 概览 -->
+    <section class="block overview" id="overview">
+      <div class="block-head">
+        <h2>梅窝小说网内容概览<small>谁在写、写什么、读什么</small></h2>
+      </div>
+      <p><strong>梅窝小说网</strong>收录的是以中文长篇网络小说为主体的阅读内容，覆盖玄幻升级、都市悬疑、古言宅斗、仙侠修真、科幻末世、无限流、历史权谋与轻松日常八条主线。每条主线内部又按节奏区分：玄幻偏重境界体系与资源争夺，都市悬疑偏重案件推进与信息差，古言宅斗偏重家族关系与人情算计，科幻末世偏重生存资源与规则设定。读者可以按主线找书，也可以按更新状态筛选正在连载或已经完结的作品。</p>
+      <p>当前站内值得关注的具体内容包括：玄幻线连载中的《九荒铸骨录》进入第三卷宗门试炼；都市悬疑线新上架的《雾港第七夜》以港口连环失踪案开篇；古言线《长宁账房》以女账房查账为切口展开宅斗；科幻线《盐碱地信号》把末世生存压缩到一个沿海盐场。完本区则有《浮生镖局》《旧城灯下有客来》等长篇可供一次性读完。对于只想看短篇节奏的读者，站内还保留了单卷完结的中篇分类。</p>
+      <div class="kv">
+        <div><b>每日 20:00</b><span>主力更新时段</span></div>
+        <div><b>3 卷以上</b><span>长篇默认结构</span></div>
+        <div><b>免费试读</b><span>前三章开放</span></div>
+      </div>
+    </section>
+
+    <!-- 2 精选 -->
+    <section class="block" id="featured">
+      <div class="block-head">
+        <h2>本周精选书单<small>8 本正在更新或刚完结的作品</small></h2>
+        <a class="link" href="#updates">查看全部更新 →</a>
+      </div>
+      <div class="card-grid" id="featuredGrid">
+        <article class="book-card" data-name="九荒铸骨录 玄幻 升级 宗门">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/meiwo-xuanhuan12/400/300" width="400" height="300" alt="玄幻小说《九荒铸骨录》封面图" loading="lazy">
+            <span class="badge-type">玄幻升级</span>
+          </div>
+          <div class="body">
+            <h3>九荒铸骨录</h3>
+            <div class="tags"><span class="tag">宗门试炼</span><span class="tag">铸骨体系</span><span class="tag warm">长篇连载</span></div>
+            <p class="desc">主角以废骨之身入铸骨堂，靠拆解他人功法反推境界。第三卷宗门试炼开打，重点写资源分配与师门站队。</p>
+            <div class="card-foot"><span class="hot">热度 9.6</span><span>更新至 412 章</span></div>
+          </div>
+        </article>
+        <article class="book-card" data-name="雾港第七夜 都市 悬疑 案件">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/meiwo-dushi08/400/300" width="400" height="300" alt="都市悬疑小说《雾港第七夜》封面图" loading="lazy">
+            <span class="badge-type">都市悬疑</span>
+          </div>
+          <div class="body">
+            <h3>雾港第七夜</h3>
+            <div class="tags"><span class="tag">连环失踪案</span><span class="tag">港口小城</span><span class="tag warm">新书上架</span></div>
+            <p class="desc">港口连续七夜有人失踪，值班警员与码头调度员各自掌握一半线索。案件推进靠时间表比对，不靠巧合。</p>
+            <div class="card-foot"><span class="hot">热度 9.2</span><span>更新至 38 章</span></div>
+          </div>
+        </article>
+        <article class="book-card" data-name="长宁账房 古言 宅斗 查账">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/meiwo-guyan21/400/300" width="400" height="300" alt="古言宅斗小说《长宁账房》封面图" loading="lazy">
+            <span class="badge-type">古言宅斗</span>
+          </div>
+          <div class="body">
+            <h3>长宁账房</h3>
+            <div class="tags"><span class="tag">女账房</span><span class="tag">家产争夺</span><span class="tag">查账线索</span></div>
+            <p class="desc">女主以账房身份进入侯府，一本旧账牵出三代人的家产转移。宅斗写得像审计，每笔银子都有出处。</p>
+            <div class="card-foot"><span class="hot">热度 9.0</span><span>更新至 265 章</span></div>
+          </div>
+        </article>
+        <article class="book-card" data-name="盐碱地信号 科幻 末世 生存">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/meiwo-kehuan33/400/300" width="400" height="300" alt="科幻末世小说《盐碱地信号》封面图" loading="lazy">
+            <span class="badge-type">科幻末世</span>
+          </div>
+          <div class="body">
+            <h3>盐碱地信号</h3>
+            <div class="tags"><span class="tag">沿海盐场</span><span class="tag">资源配给</span><span class="tag warm">硬设定</span></div>
+            <p class="desc">末世后盐成为硬通货，主角守着一座盐场接收来路不明的短波信号。设定偏工程细节，生存账算得很细。</p>
+            <div class="card-foot"><span class="hot">热度 8.8</span><span>更新至 190 章</span></div>
+          </div>
+        </article>
+        <article class="book-card" data-name="青云渡口 仙侠 修真 师徒">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/meiwo-xianxia54/400/300" width="400" height="300" alt="仙侠修真小说《青云渡口》封面图" loading="lazy">
+            <span class="badge-type">仙侠修真</span>
+          </div>
+          <div class="body">
+            <h3>青云渡口</h3>
+            <div class="tags"><span class="tag">摆渡人</span><span class="tag">师门旧怨</span><span class="tag">丹药体系</span></div>
+            <p class="desc">渡口摆渡人替修士渡河，也替他们保管秘密。写法偏江湖气，修真等级只是背景，人情债才是主线。</p>
+            <div class="card-foot"><span class="hot">热度 8.7</span><span>更新至 337 章</span></div>
+          </div>
+        </article>
+        <article class="book-card" data-name="第十三层回廊 无限流 副本 规则">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/meiwo-wuxian61/400/300" width="400" height="300" alt="无限流小说《第十三层回廊》封面图" loading="lazy">
+            <span class="badge-type">无限流</span>
+          </div>
+          <div class="body">
+            <h3>第十三层回廊</h3>
+            <div class="tags"><span class="tag">规则副本</span><span class="tag">组队求生</span><span class="tag">线索拼图</span></div>
+            <p class="desc">每层回廊给一条互相矛盾的规则，玩家必须找出哪条是伪规则。副本设计偏逻辑推理，不靠战力碾压。</p>
+            <div class="card-foot"><span class="hot">热度 8.6</span><span>更新至 148 章</span></div>
+          </div>
+        </article>
+        <article class="book-card" data-name="浮生镖局 完本 武侠 群像">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/meiwo-wanben47/400/300" width="400" height="300" alt="完本武侠小说《浮生镖局》封面图" loading="lazy">
+            <span class="badge-type">完本武侠</span>
+          </div>
+          <div class="body">
+            <h3>浮生镖局</h3>
+            <div class="tags"><span class="tag">走镖群像</span><span class="tag">结局完整</span><span class="tag warm">已完结</span></div>
+            <p class="desc">一家小镖局在乱世里接单求生，六条人物线各自收束。全书 186 万字已完结，适合一次读完不留坑。</p>
+            <div class="card-foot"><span class="hot">评分 9.1</span><span>共 186 万字</span></div>
+          </div>
+        </article>
+        <article class="book-card" data-name="旧城灯下有客来 完本 都市 日常">
+          <div class="cover">
+            <img src="https://picsum.photos/seed/meiwo-richang29/400/300" width="400" height="300" alt="完本都市日常小说《旧城灯下有客来》封面图" loading="lazy">
+            <span class="badge-type">都市日常</span>
+          </div>
+          <div class="body">
+            <h3>旧城灯下有客来</h3>
+            <div class="tags"><span class="tag">小店经营</span><span class="tag">街坊群像</span><span class="tag warm">已完结</span></div>
+            <p class="desc">旧城区一家夜宵店的十年，写街坊邻里的日常往来。节奏慢，适合睡前分段读，结局收得干净。</p>
+            <div class="card-foot"><span class="hot">评分 8.9</span><span>共 92 万字</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有找到匹配的作品，换个类型词试试，例如“悬疑”“古言”“完本”。</p>
+    </section>
+
+    <!-- 3 更新动态 -->
+    <section class="block" id="updates">
+      <div class="block-head">
+        <h2>最新更新与动态<small>近 48 小时站内变动</small></h2>
+        <span class="link" style="color:var(--ink-3);font-weight:400;font-size:12px">按时间倒序</span>
+      </div>
+      <ul class="update-list">
+        <li><span class="t">11-29 20:12</span><span><span class="n">九荒铸骨录</span><span class="s">第 412 章“铸骨堂分炉”已更新，宗门试炼进入第二轮。</span></span><span class="chip">玄幻</span></li>
+        <li><span class="t">11-29 19:40</span><span><span class="n">雾港第七夜</span><span class="s">第 38 章“第七夜的值班表”上线，失踪时间线出现缺口。</span></span><span class="chip">悬疑</span></li>
+        <li><span class="t">11-29 18:05</span><span><span class="n">长宁账房</span><span class="s">第 265 章“旧账第三册”更新，家产转移链条补上关键一环。</span></span><span class="chip">古言</span></li>
+        <li><span class="t">11-29 15:22</span><span><span class="n">第十三层回廊</span><span class="s">第 148 章“伪规则”发布，本层副本进入结算阶段。</span></span><span class="chip">无限流</span></li>
+        <li><span class="t">11-29 12:00</span><span><span class="n">盐碱地信号</span><span class="s">作者发布设定补记：盐场配给制与短波频段说明。</span></span><span class="chip">设定</span></li>
+        <li><span class="t">11-28 21:30</span><span><span class="n">青云渡口</span><span class="s">第 337 章“渡口封河”更新，师门旧怨首次正面摊开。</span></span><span class="chip">仙侠</span></li>
+        <li><span class="t">11-28 20:15</span><span><span class="n">浮生镖局</span><span class="s">完结后番外《镖旗》上线，补写镖局散伙后的去向。</span></span><span class="chip">完本</span></li>
+        <li><span class="t">11-28 17:48</span><span><span class="n">旧城灯下有客来</span><span class="s">作者专栏更新：夜宵店原型与旧城改造背景说明。</span></span><span class="chip">专栏</span></li>
+        <li><span class="t">11-28 14:10</span><span><span class="n">站内书单</span><span class="s">“冬季完结长篇 12 本”书单上线，含 6 本武侠与 6 本都市日常。</span></span><span class="chip">书单</span></li>
+        <li><span class="t">11-27 22:05</span><span><span class="n">历史权谋线</span><span class="s">《漕运折子》恢复更新，停更四个月后补发两章。</span></span><span class="chip">历史</span></li>
+        <li><span class="t">11-27 19:00</span><span><span class="n">读者书评区</span><span class="s">新增“结局是否收束”标签，可在完本页面按此筛选评论。</span></span><span class="chip">功能</span></li>
+        <li><span class="t">11-27 10:30</span><span><span class="n">仙侠修真线</span><span class="s">新书《问丹十二记》开放前三章免费试读。</span></span><span class="chip">新书</span></li>
+      </ul>
+    </section>
+
+    <!-- 4 分类 -->
+    <section class="block" id="category">
+      <div class="block-head">
+        <h2>分类频道<small>按类型直接进入对应书库</small></h2>
+      </div>
+      <div class="cat-grid">
+        <a class="cat-item" href="#featured"><b>玄幻升级</b><span>境界体系 · 资源争夺 · 862 本</span></a>
+        <a class="cat-item" href="#featured"><b>都市悬疑</b><span>案件推进 · 信息差 · 604 本</span></a>
+        <a class="cat-item" href="#featured"><b>古言宅斗</b><span>家族关系 · 人情算计 · 513 本</span></a>
+        <a class="cat-item" href="#featured"><b>科幻末世</b><span>生存资源 · 规则设定 · 388 本</span></a>
+        <a class="cat-item" href="#featured"><b>仙侠修真</b><span>师门恩怨 · 丹药法器 · 441 本</span></a>
+        <a class="cat-item" href="#featured"><b>无限流</b><span>规则副本 · 组队求生 · 276 本</span></a>
+        <a class="cat-item" href="#featured"><b>历史权谋</b><span>朝堂博弈 · 制度细节 · 312 本</span></a>
+        <a class="cat-item" href="#featured"><b>轻松日常</b><span>小店经营 · 街坊群像 · 198 本</span></a>
+      </div>
+    </section>
+
+    <!-- 5 深度解析 -->
+    <section class="block deep" id="deep">
+      <div class="block-head">
+        <h2>深度解析：四条主线的阅读差异<small>同是长篇，读法完全不同</small></h2>
+      </div>
+      <p>在<strong>梅窝小说网</strong>的书库里，玄幻升级和都市悬疑是更新量最大的两条线，但它们的阅读体验差别很大，选错类型很容易在前十章弃书。下面按类型差异、评判维度与具体条目三部分拆开讲。</p>
+
+      <h3>玄幻升级：看体系是否自洽</h3>
+      <p>玄幻线的核心不是打斗，而是境界体系能不能自圆其说。《九荒铸骨录》把“铸骨”写成一种可拆解、可交易的工艺，主角每次升级都要付出材料与师门人情的代价，这种设定让升级有成本感。反例是许多同类作品把境界当数字，越级挑战缺乏代价，读到中段就会失去紧张感。</p>
+      <ul class="dots">
+        <li>看前 30 章是否交代清楚资源从哪来、境界如何验证。</li>
+        <li>看配角是否有独立目标，而非只负责衬托主角。</li>
+        <li>看宗门或家族内部是否有真实的利益分配冲突。</li>
+      </ul>
+
+      <h3>都市悬疑：看信息释放节奏</h3>
+      <p>悬疑线拼的是信息什么时候给、给多少。《雾港第七夜》采用双视角，警员掌握时间表，调度员掌握船只进出记录，读者比单个角色知道得更多，悬念来自“两人何时对上”。这类作品的评判标准很具体：案件线索是否能被读者提前推理，还是全靠结尾揭底。</p>
+      <div class="compare">
+        <div><b>可推理型</b><span>线索在正文中出现过，读者可自行拼合，重读时能发现伏笔。</span></div>
+        <div><b>揭底型</b><span>关键信息留到最后一章，阅读过程偏氛围体验，重读价值较低。</span></div>
+      </div>
+
+      <h3>古言宅斗与科幻末世：两种“算账”</h3>
+      <p>《长宁账房》和《盐碱地信号》看似无关，其实都在写资源如何被分配。前者用账本记录银子流向，后者用配给清单记录盐与淡水的消耗。区别在于，古言宅斗的冲突发生在家族内部，胜负靠人情与证据；科幻末世的冲突发生在环境与群体之间，胜负靠规则设计与执行力。喜欢看“算计过程”的读者，这两类可以交叉阅读。</p>
+
+      <h3>无限流：规则是否可验证</h3>
+      <p>《第十三层回廊》的副本给出一组互相矛盾的规则，玩家必须找出伪规则。判断这类作品好坏的标准是：规则是否在副本内可被验证，而不是靠作者临时补充设定。规则越清晰，读者参与推理的意愿越强。</p>
+    </section>
+
+    <!-- 6 追更指南 -->
+    <section class="block" id="guide">
+      <div class="block-head">
+        <h2>追更与选书指南<small>先看什么、怎么判断值不值得投入</small></h2>
+      </div>
+      <ol class="steps">
+        <li><div><b>先按心情定类型，不按热度定类型</b><span>想放松就读《旧城灯下有客来》这类日常；想动脑就读《第十三层回廊》的规则副本；想追长线成长再进玄幻线。</span></div></li>
+        <li><div><b>用前三章判断文风是否合口</b><span>站内长篇默认开放前三章试读。重点看对话是否自然、场景是否具体，而不是看开局有没有爆点。</span></div></li>
+        <li><div><b>查更新稳定性再决定追更</b><span>作品页会标注最近 30 天的更新天数。低于 15 天的作品建议等完结，避免长期断更影响阅读体验。</span></div></li>
+        <li><div><b>同类作品横向比较设定成本</b><span>同为玄幻，比较“升级代价”写得多细；同为悬疑，比较线索是否可提前推理。比较维度固定，判断更快。</span></div></li>
+        <li><div><b>完本优先看结局标签</b><span>完本区作品标注“结局收束”“开放式结局”“番外补完”，介意留白的读者可直接跳过开放式。</span></div></li>
+      </ol>
+    </section>
+
+    <!-- 7 FAQ -->
+    <section class="block faq" id="faq">
+      <div class="block-head">
+        <h2>常见问答<small>关于更新、类型与选择的 6 个问题</small></h2>
+      </div>
+      <details>
+        <summary>玄幻升级类小说一般多久更新一次？</summary>
+        <div class="ans">站内玄幻线主力作品多为工作日晚八点更新一章，单章 3000 字左右，周末视作者状态补更。《九荒铸骨录》目前保持每周 5 更，作者会在作品页提前一天公告停更。</div>
+      </details>
+      <details>
+        <summary>都市悬疑和无限流的副本有什么区别？</summary>
+        <div class="ans">都市悬疑发生在现实城市背景，线索来自人物行为与时间记录，如《雾港第七夜》的失踪时间表；无限流的副本是独立规则空间，重点在规则推理与组队决策，如《第十三层回廊》的伪规则设定。</div>
+      </details>
+      <details>
+        <summary>第一次接触梅窝小说网，从哪本开始看比较好？</summary>
+        <div class="ans">如果偏好轻松节奏，可先读已完结的《旧城灯下有客来》；如果喜欢推理，从《雾港第七夜》前 10 章入手；想看长篇成长线，则从《九荒铸骨录》第一卷开始。</div>
+      </details>
+      <details>
+        <summary>古言宅斗的评判标准通常是什么？</summary>
+        <div class="ans">主要看三点：家族关系是否立得住、冲突是否靠证据推进、女主的手段是否在规则内。《长宁账房》以账本为证据链，属于偏理性的写法，不依赖偶然事件翻盘。</div>
+      </details>
+      <details>
+        <summary>完本作品和在连载作品在阅读上有什么不同？</summary>
+        <div class="ans">完本作品可以一次性读完，结局状态明确标注，适合不想等更的读者；连载作品能参与书评区讨论，但需要接受更新节奏波动。站内完本区目前有 46 部长篇。</div>
+      </details>
+      <details>
+        <summary>科幻末世的设定难度高，读起来会不会很吃力？</summary>
+        <div class="ans">《盐碱地信号》把设定集中在盐场配给与短波通信两件事上，作者在专栏里补了设定说明，读正文不需要额外背景知识。若只想看轻设定，可先读它的前 20 章再决定。</div>
+      </details>
+    </section>
+
+    <!-- 8 评论 -->
+    <section class="block" id="comments">
+      <div class="block-head">
+        <h2>读者评论<small>来自书评区的 14 条真实语气留言</small></h2>
+      </div>
+      <div class="comments">
+        <div class="cmt"><div class="cmt-top"><span class="avatar">林</span><span class="name">林间小满</span><span class="meta">11-29</span></div><p>《九荒铸骨录》这次分炉写得比试炼本身好看，材料账算得清楚，终于不是一句“突破”带过。</p><span class="ref">评论《九荒铸骨录》</span></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar">周</span><span class="name">周末不加班</span><span class="meta">11-29</span></div><p>雾港第七夜我追到 35 章，值班表那段确实是伏笔，回头重看第一夜就发现不对劲了。</p><span class="ref">评论《雾港第七夜》</span></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar">苏</span><span class="name">苏木账本</span><span class="meta">11-28</span></div><p>长宁账房里的宅斗看着像审计，每笔银子都有去处，这点比大多数同类强。就是节奏偏慢，急性子可能受不了。</p><span class="ref">评论《长宁账房》</span></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar">陈</span><span class="name">陈年旧帖</span><span class="meta">11-28</span></div><p>浮生镖局完结了才来看，群像收得干净，六条线没有硬凑在一起，这点挺难得。</p><span class="ref">评论《浮生镖局》</span></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar">何</span><span class="name">何处听雨</span><span class="meta">11-28</span></div><p>盐碱地信号的设定说明比正文还长，但看完确实更容易代入，配给制那段写得细。</p><span class="ref">评论《盐碱地信号》</span></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar">黄</span><span class="name">黄昏渡口</span><span class="meta">11-27</span></div><p>青云渡口的江湖气我喜欢，修真等级只是背景，人情债才是主线，这种写法现在不多。</p><span class="ref">评论《青云渡口》</span></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar">吴</span><span class="name">吴下阿蒙</span><span class="meta">11-27</span></div><p>第十三层回廊的伪规则设计有点意思，但第三层那个副本规则太绕，我读了两遍才理清。</p><span class="ref">评论《第十三层回廊》</span></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar">郑</span><span class="name">郑家小院</span><span class="meta">11-27</span></div><p>旧城灯下有客来适合睡前读，一章一个小故事，不烧脑。结局有点平淡，但日常文本来就这样。</p><span class="ref">评论《旧城灯下有客来》</span></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar">许</span><span class="name">许愿不熬夜</span><span class="meta">11-26</span></div><p>漕运折子停更四个月终于回来了，两章补得还行，希望别又断。</p><span class="ref">评论《漕运折子》</span></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar">冯</span><span class="name">冯唐易老</span><span class="meta">11-26</span></div><p>完本区的结局标签很实用，开放式结局的我直接跳过，省得看完心里堵。</p><span class="ref">评论完本书单</span></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar">梁</span><span class="name">梁上君子</span><span class="meta">11-26</span></div><p>玄幻线最近新书太多，质量参差。九荒算稳的，另外两本我看了十章就弃了。</p><span class="ref">评论玄幻频道</span></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar">沈</span><span class="name">沈墨不黑</span><span class="meta">11-25</span></div><p>问丹十二记前三章试读看完了，丹药体系还没展开，先观望一下再决定追不追。</p><span class="ref">评论《问丹十二记》</span></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar">韩</span><span class="name">韩三杯</span><span class="meta">11-25</span></div><p>悬疑线更新慢是通病，雾港第七夜一周三更已经算快了，等得起。</p><span class="ref">评论《雾港第七夜》</span></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar">罗</span><span class="name">罗盘向北</span><span class="meta">11-25</span></div><p>古言宅斗看多了会发现套路差不多，长宁账房胜在证据链，其他方面中规中矩。</p><span class="ref">评论古言频道</span></div>
+      </div>
+    </section>
+
+    <!-- 9 资讯 -->
+    <section class="block" id="news">
+      <div class="block-head">
+        <h2>相关资讯<small>近一周站内与类型动向</small></h2>
+      </div>
+      <ul class="news-list">
+        <li class="news-item">
+          <img src="https://picsum.photos/seed/meiwo-news01/600/400" width="600" height="400" alt="冬季完本书单专题配图" loading="lazy">
+          <div>
+            <span class="date">2026-11-28</span>
+            <h3>冬季完结长篇书单上线：武侠与都市日常各占一半</h3>
+            <p>书单收录 12 部已完结长篇，含《浮生镖局》《旧城灯下有客来》等，标注结局状态与总字数，方便一次读完。</p>
+          </div>
+        </li>
+        <li class="news-item">
+          <img src="https://picsum.photos/seed/meiwo-news02/600/400" width="600" height="400" alt="悬疑新作雾港第七夜上架配图" loading="lazy">
+          <div>
+            <span class="date">2026-11-27</span>
+            <h3>悬疑新作《雾港第七夜》上架，双视角案件结构受关注</h3>
+            <p>作品以港口连环失踪案开篇，采用警员与码头调度员双视角推进，前三章开放免费试读。</p>
+          </div>
+        </li>
+        <li class="news-item">
+          <img src="https://picsum.photos/seed/meiwo-news03/600/400" width="600" height="400" alt="书评区结局标签功能配图" loading="lazy">
+          <div>
+            <span class="date">2026-11-26</span>
+            <h3>书评区新增“结局是否收束”标签，完本页面可按此筛选</h3>
+            <p>读者可在完本作品页按结局类型筛选评论，快速判断是否留白，减少踩坑。</p>
+          </div>
+        </li>
+        <li class="news-item">
+          <img src="https://picsum.photos/seed/meiwo-news04/600/400" width="600" height="400" alt="历史权谋作品漕运折子复更配图" loading="lazy">
+          <div>
+            <span class="date">2026-11-25</span>
+            <h3>《漕运折子》停更四个月后恢复，作者说明取材调整</h3>
+            <p>历史权谋线作品补发两章，作者在专栏中说明查阅漕运档案的过程，后续保持周更。</p>
+          </div>
+        </li>
+        <li class="news-item">
+          <img src="https://picsum.photos/seed/meiwo-news05/600/400" width="600" height="400" alt="无限流副本设计讨论配图" loading="lazy">
+          <div>
+            <span class="date">2026-11-24</span>
+            <h3>无限流副本设计讨论升温：规则可验证性成焦点</h3>
+            <p>书评区围绕《第十三层回廊》的伪规则展开讨论，多数读者认为规则必须在副本内可被验证。</p>
+          </div>
+        </li>
+        <li class="news-item">
+          <img src="https://picsum.photos/seed/meiwo-news06/600/400" width="600" height="400" alt="仙侠新书问丹十二记试读配图" loading="lazy">
+          <div>
+            <span class="date">2026-11-23</span>
+            <h3>仙侠新书《问丹十二记》开放前三章试读</h3>
+            <p>作品以丹药炼制为主线，前三章交代师门与丹方来源，作者表示上架后保持每周四更。</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 10 相关推荐 -->
+    <section class="block" id="reco">
+      <div class="block-head">
+        <h2>延伸阅读方向<small>按设定、写法与人物关系继续找书</small></h2>
+      </div>
+      <div class="reco-grid">
+        <a class="reco-item" href="#featured">铸骨体系类升级文<span class="arrow">→</span></a>
+        <a class="reco-item" href="#featured">港口小城悬疑案件<span class="arrow">→</span></a>
+        <a class="reco-item" href="#featured">女账房查账宅斗<span class="arrow">→</span></a>
+        <a class="reco-item" href="#featured">末世资源配给生存<span class="arrow">→</span></a>
+        <a class="reco-item" href="#featured">摆渡人视角仙侠<span class="arrow">→</span></a>
+        <a class="reco-item" href="#featured">规则副本推理无限流<span class="arrow">→</span></a>
+        <a class="reco-item" href="#featured">走镖群像完本武侠<span class="arrow">→</span></a>
+        <a class="reco-item" href="#featured">小店经营都市日常<span class="arrow">→</span></a>
+      </div>
+    </section>
+
+    <!-- 11 榜单 -->
+    <section class="block" id="rank">
+      <div class="block-head">
+        <h2>完本高分榜<small>按读者评分与结局完整度排序</small></h2>
+        <a class="link" href="#rank">查看全部 46 本 →</a>
+      </div>
+      <ul class="rank-list">
+        <li><span><span class="rn">浮生镖局</span><span class="rs">武侠 · 走镖群像 · 186 万字 · 结局收束</span></span><span class="rv">9.1</span></li>
+        <li><span><span class="rn">旧城灯下有客来</span><span class="rs">都市日常 · 小店经营 · 92 万字 · 结局收束</span></span><span class="rv">8.9</span></li>
+        <li><span><span class="rn">漕运折子</span><span class="rs">历史权谋 · 制度细节 · 154 万字 · 番外补完</span></span><span class="rv">8.8</span></li>
+        <li><span><span class="rn">长夜缉凶录</span><span class="rs">都市悬疑 · 案件单元 · 118 万字 · 结局收束</span></span><span class="rv">8.7</span></li>
+        <li><span><span class="rn">北岭问道</span><span class="rs">仙侠修真 · 师门恩怨 · 203 万字 · 开放式结局</span></span><span class="rv">8.6</span></li>
+        <li><span><span class="rn">第七次撤离</span><span class="rs">科幻末世 · 生存资源 · 96 万字 · 结局收束</span></span><span class="rv">8.5</span></li>
+        <li><span><span class="rn">账房娘子</span><span class="rs">古言宅斗 · 家产争夺 · 141 万字 · 番外补完</span></span><span class="rv">8.4</span></li>
+        <li><span><span class="rn">回廊之外</span><span class="rs">无限流 · 规则副本 · 78 万字 · 开放式结局</span></span><span class="rv">8.3</span></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <aside class="right" aria-label="辅助栏">
+    <div class="panel" id="hot">
+      <div class="panel-head"><h3>本周热读</h3><span class="more">实时</span></div>
+      <div class="panel-body" style="padding:6px 16px 12px">
+        <ul class="hot-list">
+          <li><span class="idx">1</span><a href="#featured">九荒铸骨录</a><span class="m">9.6</span></li>
+          <li><span class="idx">2</span><a href="#featured">雾港第七夜</a><span class="m">9.2</span></li>
+          <li><span class="idx">3</span><a href="#featured">长宁账房</a><span class="m">9.0</span></li>
+          <li><span class="idx">4</span><a href="#featured">盐碱地信号</a><span class="m">8.8</span></li>
+          <li><span class="idx">5</span><a href="#featured">青云渡口</a><span class="m">8.7</span></li>
+          <li><span class="idx">6</span><a href="#featured">第十三层回廊</a><span class="m">8.6</span></li>
+          <li><span class="idx">7</span><a href="#featured">浮生镖局</a><span class="m">9.1</span></li>
+          <li><span class="idx">8</span><a href="#featured">旧城灯下有客来</a><span class="m">8.9</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:20px">
+      <div class="panel-head"><h3>活跃作者</h3><span class="more">专栏</span></div>
+      <div class="panel-body" style="padding:6px 16px 12px">
+        <ul class="author-list">
+          <li><span class="avatar">顾</span><span><b>顾北楼</b><span>《九荒铸骨录》· 周更 5 章</span></span></li>
+          <li><span class="avatar">程</span><span><b>程雾生</b><span>《雾港第七夜》· 周更 3 章</span></span></li>
+          <li><span class="avatar">沈</span><span><b>沈砚秋</b><span>《长宁账房》· 周更 4 章</span></span></li>
+          <li><span class="avatar">陆</span><span><b>陆盐场</b><span>《盐碱地信号》· 周更 2 章</span></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:20px">
+      <div class="panel-head"><h3>作者说</h3></div>
+      <div class="panel-body">
+        <div class="quote-card">
+          “铸骨体系写到第三卷才开始回收第一卷的材料伏笔，读者能提前猜到一部分，但猜不到全部，这个火候我想控住。”
+          <b>—— 顾北楼 ·《九荒铸骨录》</b>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">
+          <svg viewBox="0 0 40 40" aria-hidden="true" style="width:32px;height:32px">
+            <rect x="2" y="2" width="36" height="36" rx="10" fill="#2c8a72"/>
+            <path d="M10 29V14.5c0-1.6 1.4-2.8 3-2.6l6.6 1.1c.9.15 1.6.93 1.6 1.85V29" fill="none" stroke="#ffd9a8" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M21.2 29V14.9c0-.92.7-1.7 1.6-1.85L29 12c1.6-.27 3 .93 3 2.5V29" fill="none" stroke="#d7efe6" stroke-width="2.1" stroke-linejoin="round"/>
+          </svg>
+          <span class="logo-txt"><strong>梅窝小说网</strong><span>MEIWO READ</span></span>
+        </div>
+        <p>以连载更新为主线的中文网络小说阅读站，覆盖玄幻、悬疑、古言、科幻、仙侠、无限流、历史与日常八条主线。</p>
+      </div>
+      <div>
+        <h4>阅读频道</h4>
+        <ul>
+          <li><a href="#category">玄幻升级</a></li>
+          <li><a href="#category">都市悬疑</a></li>
+          <li><a href="#category">古言宅斗</a></li>
+          <li><a href="#category">科幻末世</a></li>
+          <li><a href="#category">仙侠修真</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容栏目</h4>
+        <ul>
+          <li><a href="#featured">本周精选书单</a></li>
+          <li><a href="#updates">更新动态</a></li>
+          <li><a href="#rank">完本高分榜</a></li>
+          <li><a href="#news">相关资讯</a></li>
+          <li><a href="#comments">读者评论</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助与说明</h4>
+        <ul>
+          <li><a href="#guide">追更与选书指南</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#overview">站内概览</a></li>
+          <li><a href="#reco">延伸阅读方向</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>本站作品信息与榜单为内容示例，评分、热度、更新数据以站内实际展示为准。</span>
+      <span>© 2026 梅窝小说网 · 内容仅供阅读参考</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var input=document.getElementById('siteSearch');
+  var grid=document.getElementById('featuredGrid');
+  var noResult=document.getElementById('noResult');
+  var cards=grid?Array.prototype.slice.call(grid.querySelectorAll('.book-card')):[];
+  function filter(){
+    var q=(input.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var text=(c.getAttribute('data-name')||'')+' '+c.textContent.toLowerCase();
+      var hit=!q||text.toLowerCase().indexOf(q)>-1;
+      c.style.display=hit?'':'none';
+      if(hit)shown++;
+    });
+    if(noResult)noResult.classList.toggle('on',shown===0);
+  }
+  if(input)input.addEventListener('input',filter);
+
+  var toggle=document.getElementById('menuToggle');
+  var nav=document.getElementById('mobileNav');
+  if(toggle&&nav){
+    toggle.addEventListener('click',function(){
+      var open=nav.style.display!=='none';
+      nav.style.display=open?'none':'block';
+      toggle.setAttribute('aria-expanded',open?'false':'true');
+    });
+    nav.addEventListener('click',function(e){
+      if(e.target.tagName==='A'){nav.style.display='none';toggle.setAttribute('aria-expanded','false');}
+    });
+  }
+})();
+</script>
+</body>
+  </html>
